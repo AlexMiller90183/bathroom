@@ -66,12 +66,12 @@ dialog{width:min(1050px,94vw);max-height:90dvh;outline:none;background:var(--bg)
 .chatLog{display:flex;flex-direction:column;gap:9px;min-height:95px;height:clamp(120px,20vh,210px);overflow:auto;padding-right:5px;scrollbar-width:thin}.msg{overflow-wrap:anywhere;align-self:flex-start;bordeR:1px solid var(--edge);background:#fffefa;padding:9px 13px;max-width:91%;border-radius:13px 13px 13px 3px;font-size:13.5px}.msg.fromMe{background:var(--green);color:white;align-self:flex-end;border-radius:13px 13px 3px 13px}
 .suggest{display:flex;flex-wrap:wrap;gap:5px}.suggest button{padding:5px 9px;color:#714c29;background:#f4e9d9;border:1px solid #eadac2;border-radius:6px;font-size:12px}.suggest button:hover{background:#ead9c3}#shape{margin:0;gap:6px}#shape button{padding:6px 11px;font-size:12px}
 #prompt,#connect input{background:white;border:1px solid #cdd2c8;border-radius:10px;padding:11px 12px;display:block;width:100%;font:inherit;color:var(--ink)}#prompt{resize:vertical;min-height:68px;margin-bottom:10px}#prompt:focus{outline:2px solid var(--green);outline-offset:1px}#aiStatus{color:#805020}#aiStatus:empty{display:none}
-#access{font-size:13px;line-height:1.4}#access summary{display:list-item;font-weight:600;cursor:pointer;padding:2px;color:var(--green)}#access label,#access p,#access small{display:block;margin:6px 0 3px}#access input{padding:7px 10px;margin-top:3px}#access small{color:var(--muted);font-size:12px}
+
 @media(max-width:1100px){#filters button{padding-inline:8px}.arrows{gap:2px}}
 @media(max-width:720px){#maker .dialogHead{padding:10px 14px}.makeLayout{display:block}.easel{gap:12px;padding:14px}.paper{min-height:75px}#draft{max-height:24svh}.chatPane{padding:14px;gap:9px}.chatLog{height:100px}.chatPane .sub{font-size:12px}.makerActions .btn{height:36px;padding:0 14px}#prompt,#access input{font-size:16px}#purchase{flex-wrap:wrap}#purchase a{margin-left:auto}.productCopy{flex:1;min-width:145px;font-size:12px}#shelves button{padding:6px 10px;font-size:12.5px}.tile .shopCorner{width:24px;height:24px;font-size:16px;right:3px;top:3px}.cards{grid-auto-columns:calc((100% - 20px)/2.83)}#filters button{padding-inline:7px}.card small{font-size:11px}}
 @media(max-width:390px){#filters button{padding-inline:5px;font-size:11.5px}#shelves button{padding-inline:8px}nav .btn{padding-inline:5px;font-size:12px}#shape button{padding:5px 8px}}
 @media(max-width:350px){#filters{justify-content:flex-start;gap:4px}#shelves button{padding-inline:6px}.galleryHead{flex-wrap:wrap}#purchase .btn{font-size:11px}.makerActions .btn{padding-inline:8px}}
-</style>
+#paperEmpty{max-width:315px;text-align:center;margin:12px auto;display:grid;justify-items:center;gap:12px}#paperEmpty strong{color:var(--green);font:24px Georgia,serif}#paperEmpty svg{width:124px;height:154px;stroke:none;fill:initial;filter:drop-shadow(0px 7px 7px #24150918)}#maker[aria-busy="true"] #paperEmpty svg{animation:slowPulse 1.8s infinite alternate}#maker[aria-busy="true"] #draft{opacity:.72}#maker .chatPane{gap:11px}#maker #engine{width:100%}#engine button{flex:1}#aiStatus{overflow-wrap:anywhere}#maker[aria-busy="true"] #aiStatus{color:var(--green)}#maker[aria-busy="true"] #aiStatus:before{content:"";display:inline-block;width:12px;height:12px;border:2px solid #abc3ae;border-top-color:var(--green);border-radius:50%;margin-right:7px;vertical-align:middle;animation:artSpin 1s linear infinite}@keyframes artSpin{to{transform:rotate(360deg)}}@keyframes slowPulse{to{opacity:.6}}@media(max-width:720px){#paperEmpty{margin:2px auto;gap:6px}#paperEmpty svg{height:10svh;width:90px}#paperEmpty strong{font-size:19px}#maker .chatPane{gap:8px}.chatLog{min-height:74px;height:12svh}.msg{padding:7px 10px}#maker #engine button{padding-inline:5px}#maker .easel{padding:10px 12px}.makerActions:has(#onWall:disabled):has(#saveDraft:disabled){display:none}}@media(prefers-reduced-motion:reduce){#maker *{animation:none!important}}</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -189,20 +189,12 @@ dialog{width:min(1050px,94vw);max-height:90dvh;outline:none;background:var(--bg)
  <div class="dialogHead"><h2 id="makerTitle">Create a print</h2><button id="quitMaker" class="square" aria-label="Close art generator"><svg><use href="#i-close"/></svg></button></div>
  <div class="makeLayout">
   <div class="easel">
-   <div class="paper"><p id="paperEmpty" hidden>Your print will appear here.</p><canvas width="480" height="600" id="draft" aria-label="Your artwork preview"></canvas></div>
+   <div class="paper"><div id="paperEmpty" hidden><svg viewBox="0 0 120 150" aria-hidden="true"><rect x="1" y="1" width="118" height="148" fill="#fffaf1"/><path d="M12 138V12h96v126Z" fill="#f1e8d7"/><circle cx="73" cy="47" r="17" fill="#d89b51"/><path d="M12 76Q46 39 83 77L108 63V138H12Z" fill="#adb49c"/><path d="M12 110Q48 72 108 88V138H12Z" fill="#517363"/><path d="M12 98Q51 104 108 129V138H12Z" fill="#203f37"/><path d="M12 127Q60 105 108 109" stroke="#d5c8aa" stroke-width="1.5" fill="none"/></svg><strong>Imagine a print</strong><span>Choose a shape and describe your idea.</span></div><canvas width="480" height="600" id="draft" aria-label="Your artwork preview"></canvas></div>
    <div class="makerActions"><button class="btn" id="saveDraft" title="Save the artwork as a PNG">Save print ↓</button><button class="btn dark" id="onWall">Try on wall →</button></div>
   </div>
   <div class="chatPane">
-   <div class="switch" id="engine"><button data-engine="local" aria-pressed="true">Free studio</button><button data-engine="api" aria-pressed="false">OpenAI</button></div>
+   <div class="switch" id="engine"><button data-engine="api" aria-pressed="true">AI art · Free</button><button data-engine="local" aria-pressed="false">Drawing studio</button></div>
    <p class="sub" id="how"></p>
-   <div id="connect" hidden>
-    <details id="access"><summary>Connect a private generator</summary>
-     <p>Use your family’s Cloudflare Worker address and separate access code. Never paste an OpenAI key here.</p>
-     <label>Worker address<input autocomplete="off" id="host" type="url" placeholder="https://wall-art.example.workers.dev" spellcheck="false"></label>
-     <label>Family access code<input type="password" id="code" placeholder="Family code only" autocomplete="off" maxlength="120"></label>
-     <small>Only the address is remembered on this device. The code stays in this tab.</small>
-    </details>
-   </div>
    <div class="chatLog" id="chatLog" role="log" aria-label="Design conversation"></div>
    <div id="suggest" class="suggest"></div>
    <div class="pills" id="shape"><button data-shape="portrait" aria-pressed="true">Portrait</button><button data-shape="square" aria-pressed="false">Square</button><button data-shape="landscape" aria-pressed="false">Landscape</button></div>
@@ -734,7 +726,7 @@ function createPrint(plan){
  for(let i=0;i<p.length;i+=4){let jitter=(rand()+rand()-1)*16;for(let j=0;j<3;j++){const v=p[i+j];p[i+j]=v+(shade>0?255-v:v)*shade+jitter}}
  x.putImageData(data,0,0);return c
 }
-let engine="local",shape="portrait",working=false,session=null,artSerial=0;
+let engine="api",shape="portrait",working=false,session=null,artSerial=0;
 const defaultDraft=()=>({theme:"hills",palette:"sage",shade:0,sun:true,simple:false,seed:229,shape:"portrait"});
 function saveArt(a){
  a.user.toBlob(b=>{
@@ -752,90 +744,135 @@ function showDraft(it){
  $("saveDraft").disabled=false;$("onWall").disabled=false;
 }
 function setShape(v){shape=v;selected("shape","shape",v)}
+const studioEndpoint="https://bathroom-wall-art.alexbrianmiller.workers.dev/generate";
+const suggestions={
+ start:["Olive grove in watercolor","Vintage heron etching","Misty Italian valley"],
+ edit:["Use softer colors","Add warm sunlight","Paint it in oils"],
+ local:["Blue waves","Olive leaves","Clay arches","Rose flowers","Abstract in teal","Another variation"]
+};
+function refreshTools(){
+ const ai=engine==="api",has=!!session.item;
+ const row=$("suggest");row.replaceChildren();
+ for(const s of suggestions[ai?(has?"edit":"start"):"local"]){
+  const b=el("button","",s);
+  b.onclick=()=>{$("prompt").value=s;$("prompt").focus()};row.append(b)
+ }
+ $("prompt").placeholder=ai?(has?"What would you like to change?":"Try a watercolor of olive trees in Tuscany…"):"Try misty mountains in sage and gold…";
+ label("send",ai&&has?"Apply change →":"Generate →");
+ $("draft").hidden=!has;$("paperEmpty").hidden=has;
+ $("onWall").disabled=$("saveDraft").disabled=!has;
+ if(has)showDraft(session.item)
+}
 function newSession(a){
  const plan=defaultDraft();
  session={history:a?.history?.slice()||[],item:a||null,plan:a?.plan||null};
  $("chatLog").replaceChildren();label("aiStatus","");$("prompt").value="";
  setShape(a?.shape||"portrait");
  if(!a&&engine==="local"){
-   session.plan=plan;session.item={user:createPrint(plan),name:"Misty peaks",plan,shape,history:[],origin:"local"};
+  session.plan=plan;session.item={user:createPrint(plan),name:"Misty peaks",plan,shape,history:[],origin:"local"};
  }
- $("draft").hidden=!session.item;$("onWall").disabled=$("saveDraft").disabled=!session.item;
- if(session.item)showDraft(session.item);
- $("paperEmpty").hidden=!!session.item;
- if(a){postMsg("You’re refining "+a.name+". What would you change?")}
- else postMsg(engine==="local"?"Try a subject and palette, then ask for changes like “warmer” or “remove the sun.”":"Describe the picture you’d like to create. Each request makes one new print from your recent directions.");
+ if(a)postMsg("You're refining "+a.name+". What would you change?");
+ else postMsg(engine==="local"?"Try a subject and color, then ask for changes like “warmer” or “remove the sun.”":"Describe an artwork or choose an idea below. Once it’s ready, ask for changes or try it on your wall.");
+ refreshTools();
 }
 function changeMode(v,a){
  if(working)return;
- engine=v;const paid=v==="api";selected("engine","engine",v);
- $("connect").hidden=!paid;
- $("access").open=paid&&(!$("host").value||!$("code").value);
- label("how",paid?"Optional paid mode. Only your text directions go to the configured service and OpenAI. Your bathroom photo stays here.":"Free, built-in drawing tool. Mix mountains, waves, leaves, flowers, arches or abstract shapes with a color. No account needed.");
- label("send",paid?"Generate · paid":"Generate →");
- $("suggest").replaceChildren();
- for(const s of (paid?["Olive grove in watercolor","Vintage heron etching","Misty Italian valley"]:["Blue waves","Olive leaves","Clay arches","Rose flowers","Abstract in teal","Another variation"])){
-  const b=el("button","",s);b.onclick=()=>{$("prompt").value=s;$("prompt").focus()};$("suggest").append(b)
- }
+ engine=v;const ai=v==="api";selected("engine","engine",v);
+ label("how",ai?"Free with a shared daily limit. Cloudflare gets your prompt and, for edits, a small copy of the print. The room photo stays here.":"Draw on this device, even when AI is unavailable. Mix mountains, waves, leaves, flowers, arches or abstract shapes with a color.");
  newSession(a)
 }
 function openMaker(a){
  if(!$("maker").open)$("maker").showModal();
  if(working)return;
- if(a||!session)changeMode(a?.origin||"local",a)
+ if(a||!session)changeMode(a?.origin||"api",a)
 }
 function addToWall(){
  let it=session.item;if(!it||working)return;
  if(!it.id){
   const id="made"+(++artSerial),w=it.shape==="landscape"?30:24,h=w*it.user.height/it.user.width;
   const {name,...content}=it;
-  it=add(id,name+" "+artSerial,"user",it.origin==="api"?"OpenAI print":"Studio print",w,h,"walnut",1.3,"Save artwork downloads the print by itself. Save image keeps the full room preview.",content);
+  it=add(id,name+" "+artSerial,"user",it.origin==="api"?"FLUX.2 print":"Studio print",w,h,"walnut",1.3,"Save artwork downloads just the print. Save image captures the room. "+it.user.width+" × "+it.user.height+" pixels. Check print quality before ordering a large size.",content);
   session.item=it;myArt.unshift(id)
  }
  $("maker").close();choose(it.id);showShelf("made");reveal(it.id);
+ $("stage").scrollIntoView?.({block:"nearest"});
+}
+function refPhoto(c){
+ const k=480/Math.max(c.width,c.height),small=canvas(c.width*k,c.height*k);
+ const x=ctx(small);x.imageSmoothingQuality="high";x.drawImage(c,0,0,small.width,small.height);
+ return new Promise((resolve,reject)=>small.toBlob(b=>b?resolve(b):reject(new Error("Couldn’t prepare this print. Please try again.")),"image/jpeg",.89))
+}
+async function makeFlux(text,requestShape,previous){
+ const body=new FormData();body.set("shape",requestShape);body.set("prompt",text);
+ if(previous)body.set("reference",await refPhoto(previous.user),"print.jpg");
+ const abort=new AbortController(),clock=setTimeout(()=>abort.abort(),90000);
+ try{
+  const res=await fetch(studioEndpoint,{method:"POST",body,credentials:"omit",redirect:"error",referrerPolicy:"strict-origin",signal:abort.signal});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok||!data.image)throw new Error(({
+    daily:"Today’s free AI allowance is used up. It resets at midnight UTC. You can still use Drawing studio.",
+    minute:"The studio is busy. Please wait a minute before trying again.",
+    safety:"Please try a different, family-friendly subject.",
+    reference:"The last print couldn’t be used. Choose Start over for a fresh design.",
+    prompt:"Please try a shorter description."
+   })[data.error]||"AI is temporarily unavailable. Try again later or use Drawing studio.");
+  const mime=data.image.startsWith("iVBOR")?"png":data.image.startsWith("UklG")?"webp":"jpeg";
+  const img=await loadPicture("data:image/"+mime+";base64,"+data.image);
+  const out=canvas(img.width,img.height);ctx(out).drawImage(img,0,0);return out
+ }finally{clearTimeout(clock)}
+}
+function rememberPrint(item){
+ if(!item||item.id)return;
+ const id="made"+(++artSerial),w=item.shape==="landscape"?30:24;
+ const {name,...content}=item;
+ session.item=add(id,name+" "+artSerial,"user","FLUX.2 print",w,w*item.user.height/item.user.width,"walnut",1.3,"Save artwork downloads just the print. Save image captures the room. "+item.user.width+" × "+item.user.height+" pixels. Check print quality before ordering a large size.",content);
+ myArt.unshift(id);if(shelf==="made")gallery()
 }
 async function renderPrompt(e){
- e.preventDefault();if(working)return;const text=$("prompt").value.trim();if(!text){label("aiStatus","Enter a description first.");return}
- if(/\bsk-[A-Za-z0-9_-]{10,}/.test(text+" "+$("code").value+" "+$("host").value)){
-  $("code").value="";label("aiStatus","Remove any API key. This site only accepts a separate family access code.");return
- }
- let url,pass;
- if(engine==="api"){
-  const host=$("host").value.trim().replace(/\/$/,"");pass=$("code").value;
-  if(!/^https:\/\/wall-art\.[a-zA-Z0-9-]+\.workers\.dev$/.test(host)||pass.length<20){
-   $("access").open=true;label("aiStatus","Enter your wall-art Worker URL and family code. Free studio works immediately.");return
-  }
-  url=host+"/generate";try{localStorage.setItem("wallStudioHost",host)}catch{}
- }
- const history=session.history.concat(text).slice(-6),requestShape=shape;
- working=true;postMsg(text,true);$("prompt").value="";$("send").disabled=$("fresh").disabled=$("onWall").disabled=true;
- label("aiStatus",url?"Creating one image. You can close this panel while it runs.":"Drawing…");
+ e.preventDefault();if(working)return;
+ const text=$("prompt").value.trim();if(!text){label("aiStatus","Enter a description first.");return}
+ if(/\bsk-[A-Za-z0-9_-]{10,}/.test(text)){label("aiStatus","Remove any API key. No credentials are required.");return}
+ const ai=engine==="api",history=session.history.concat(text).slice(-6),requestShape=shape,previous=session.item;
+ if(ai&&typeof location!=="undefined"&&location.origin!=="https://alexmiller90183.github.io"){label("aiStatus","Open the live bathroom site for AI generation. Drawing studio also works offline.");return}
+ working=true;postMsg(text,true);$("prompt").value="";
+ $("send").disabled=$("fresh").disabled=$("onWall").disabled=$("prompt").disabled=true;
+ for(const id of ["shape","engine","suggest"])for(const b of $(id).querySelectorAll("button"))b.disabled=true;
+ $("maker").setAttribute("aria-busy","true");
+ label("send",ai?"Creating…":"Drawing…");label("aiStatus",ai?"Making your print. You can close this panel and keep browsing.":"Drawing…");
  try{
   let item,reply;
-  if(!url){
+  if(!ai){
    const [plan,known]=respond(text,session.plan,shape);
-   if(!known){$("prompt").value=text;postMsg("The free tool knows six subjects and eight palettes. Try “abstract in sage,” “blue waves,” “clay arches” or “olive leaves.” For other subjects use the connected OpenAI option.");label("aiStatus","No change made.");return}
+   if(!known){$("prompt").value=text;postMsg("Try “blue waves” or “clay arches”. For other subjects, choose AI art.");label("aiStatus","No change made.");return}
    session.plan=plan;item={name:themeNames[plan.theme],origin:"local",user:createPrint(plan),history,shape,plan};
-   reply=item.name+" · "+plan.palette+". You can ask for a lighter, darker or simpler version.";
+   reply=item.name+" · "+plan.palette+". Ask for a lighter, darker or simpler version.";
   }else{
-   const res=await fetch(url,{method:"POST",mode:"cors",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",headers:{"Content-Type":"application/json","Authorization":"Bearer "+pass},body:JSON.stringify({directions:history,shape:requestShape})});
-   if(!res.ok)throw Error(({401:"Check the family code.",403:"This site is not approved by the generator.",429:"Request limit reached. Wait before trying again or check the daily allowance.",400:"Check your instructions and try again.",503:"The owner needs to finish setting up the generator.",422:"The request was declined. Try a different description."})[res.status]||"The generator could not complete this request. Check the API account and model access.");
-   const data=await res.json();if(!data.image)throw Error("An image was not returned.");
-   const img=await loadPicture("data:image/jpeg;base64,"+data.image),user=canvas(img.width,img.height);ctx(user).drawImage(img,0,0);
-   item={name:"OpenAI print",origin:"api",history,shape:requestShape,user};reply="Your new print is ready. You can send another direction for a new version.";
+   const user=await makeFlux(text,requestShape,previous);
+   item={name:"AI print",origin:"api",history,shape:requestShape,user};
+   reply="Saved to My art for this visit. Ask for a change or select Try on wall. Choose Start over for a new subject.";
   }
-  session.history=history;session.item=item;$("paperEmpty").hidden=true;$("draft").hidden=false;showDraft(item);postMsg(reply);label("aiStatus","");
- }catch(err){$("prompt").value=text;label("aiStatus",err instanceof TypeError?"Couldn’t reach the private generator. Check your Worker address and connection.":err.message||"The request failed. Try again.")}
- finally{working=false;$("send").disabled=$("fresh").disabled=false;$("onWall").disabled=!session.item}
+  session.history=history;session.item=item;
+  if(ai)rememberPrint(item);
+  postMsg(reply);label("aiStatus","");
+  if(!$("maker").open)notify("Your print is ready in My art.");
+  else if(typeof window.matchMedia==="function"&&window.matchMedia("(max-width:720px)").matches)$("maker").scrollTop=0;
+ }catch(err){
+  $("prompt").value=text;
+  const message=err.name==="AbortError"?"The image took too long. Please try again.":err instanceof TypeError?"Couldn’t reach Cloudflare. Check your connection or use Drawing studio.":err.message||"The request failed. Try again.";
+  label("aiStatus",message);if(!$("maker").open)notify(message)
+ }finally{
+  working=false;$("maker").setAttribute("aria-busy","false");$("send").disabled=$("fresh").disabled=$("prompt").disabled=false;
+  for(const id of ["shape","engine","suggest"])for(const b of $(id).querySelectorAll("button"))b.disabled=false;
+  refreshTools();
+ }
 }
 function wireMaker(){
- try{const h=localStorage.getItem("wallStudioHost");if(h)$("host").value=h}catch{}
  $("generate").onclick=()=>openMaker();$("quitMaker").onclick=()=>$("maker").close();
  $("onWall").onclick=addToWall;$("saveDraft").onclick=()=>{if(session.item)saveArt(session.item)};
  $("engine").onclick=e=>{const v=e.target.closest("button")?.dataset.engine;if(v&&engine!==v)changeMode(v)};
  $("shape").onclick=e=>{const v=e.target.closest("button")?.dataset.shape;if(!v||working)return;setShape(v);
   if(engine==="local"&&session.plan){const plan={...session.plan,shape:v};session.plan=plan;session.item={user:createPrint(plan),name:themeNames[plan.theme],origin:"local",history:session.history.slice(),shape:v,plan};showDraft(session.item)}
-  else if(engine==="api")label("aiStatus","The next request will use this shape.")
+  else if(engine==="api"&&session.item)label("aiStatus","The next change will use this shape.")
  };
  $("fresh").onclick=()=>newSession();$("promptForm").onsubmit=renderPrompt;$("prompt").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();renderPrompt(e)}}
 }
